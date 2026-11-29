@@ -50,7 +50,8 @@ function onMouseClick(node, state_obj) {
     node.dataset.state === "in-hand"
   ) {
     // testes
-    node.innerHTML = `Card: ${node.dataset.index}`; //
+    // TODO: é pra ser puxado dados do card de acordo com o id para a interface, no caso, usar o serviço de
+    node.innerHTML = `Card: ${node.dataset.index}`;
 
     console.log("-----------------------");
     console.log(`Clicked on card with id of ${node.dataset.index}.`);

@@ -6,7 +6,7 @@
 
 import { getGameState } from "/scripts/engine/game_state.js";
 import { drawPhase, mainPhase } from "/scripts/engine/game_phases.js";
-import { CardService } from "/scripts/services/card_service.js";
+import { loadCardService } from "/scripts/services/card_loader.js";
 import { useCard } from "/scripts/actions/use_card.js";
 import {
   handleMouseEvent,
@@ -31,15 +31,8 @@ document.body.addEventListener("click", (node) => {
 });
 
 // ###################### CARREGAMENTO DE BASE ###########################
-const response = await fetch("./data/cards.json");
-
-if (!response.ok) {
-  throw new Error("Não foi possível carregar os cards.");
-}
-
-const data = await response.json();
-
-const cardService = new CardService(data.cards); // Os cards são carregados via interface CardService. Ficam então disponíveis para uso.
+// O serviço compartilhado pode ser obtido pelos demais módulos via loadCardService.
+const cardService = await loadCardService();
 
 // pra testar se o carregamento funcionou:
 startGame(cardService);

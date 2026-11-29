@@ -28,6 +28,7 @@ export class CardService {
     if (!card) return null;
 
     return {
+      id: card.id,
       nome: card.nome,
       descricao: card.descricao,
       atk: card.atk,
@@ -38,6 +39,10 @@ export class CardService {
   }
 
   // Filtros:
+  getById(id) {
+    return this.cards.filter((card) => card.id === id);
+  }
+
   getByAttribute(attribute) {
     return this.cards.filter((card) => card.atributo === attribute);
   }

@@ -91,8 +91,8 @@ export async function drawPhase(state_obj) {
 export async function mainPhase(state_obj) {
   let state = getGameState(state_obj);
 
-  state = useCard({ ...state }, "id4");
-  await updateFieldUI({ ...state });
+  // state = useCard({ ...state }, "id4");
+  // await updateFieldUI({ ...state });
 
   // TODO...
   return { ...state };
