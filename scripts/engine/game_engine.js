@@ -32,6 +32,7 @@ document.body.addEventListener("click", (node) => {
 
 // ###################### CARREGAMENTO DE BASE ###########################
 // O serviço compartilhado pode ser obtido pelos demais módulos via loadCardService.
+// testes:
 const cardService = await loadCardService();
 
 // pra testar se o carregamento funcionou:

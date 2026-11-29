@@ -1,4 +1,8 @@
-import { getGameState } from "../engine/game_state.js";
+import {
+  getGameState,
+  setSelectedCardId,
+  getSelectedCardId,
+} from "../engine/game_state.js";
 import { removePreviousOptionsPrompts } from "../UI/render_hand.js";
 
 export function handleMouseEvent(node, event, state_obj) {
@@ -49,9 +53,9 @@ function onMouseClick(node, state_obj) {
     node.dataset.component === "card" &&
     node.dataset.state === "in-hand"
   ) {
-    // testes
-    // TODO: é pra ser puxado dados do card de acordo com o id para a interface, no caso, usar o serviço de
-    node.innerHTML = `Card: ${node.dataset.index}`;
+    node.innerHTML = `Card Id: ${node.dataset.index}`;
+    setSelectedCardId(node.dataset.index);
+    console.log(getSelectedCardId());
 
     console.log("-----------------------");
     console.log(`Clicked on card with id of ${node.dataset.index}.`);
