@@ -1,3 +1,4 @@
+import { getSelectedCardId } from "/scripts/engine/game_state.js";
 import {
   showPromptOn,
   renderCardDetailsPromptOn,
@@ -115,14 +116,25 @@ function renderCardOptionsPromptAt(coordsAndDimensions) {
 
   const detailBtn = document.createElement("button");
   detailBtn.className = "card-detail-btn";
-  detailBtn.innerText = "Details...";
+  detailBtn.innerText = "Description";
   detailBtn.onclick = () => showPromptOn(renderCardDetailsPromptOn);
 
+  const summonBtn = document.createElement("button");
+  summonBtn.className = "card-summon-btn";
+  summonBtn.innerText = "Summon";
+  summonBtn.onclick = () => useCard(getSelectedCardId());
+
   detailPromptBox.appendChild(detailBtn);
+  detailPromptBox.appendChild(summonBtn);
 
   console.log("prompt rendered upon click!");
 
   return detailPromptBox;
+}
+
+async function useCard(cardId) {
+  state = useCard({ ...state }, cardId);
+  await updateFieldUI({ ...state });
 }
 
 function getCoordsAndDimensionsFrom(card) {

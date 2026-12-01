@@ -33,7 +33,6 @@ export function renderCardDetailsPromptOn(boardDimensions) {
   detailPromptBox.style = customStyle;
   detailPromptBox.dataset.component = "promptBox";
 
-  // TODO 1: Nos detalhes do card, deve ser puxado o id do card, para que então a base de dados seja acessada por aquele id, via interface, para puxar os detalhes sobre o card. Deve ser criada uma interface só para isso, para que código de UI não acesse dados diretamente, mas apenas por meio de interfaces.
   detailPromptBox.innerHTML = `
         <h1>${selectedCardInfo.nome}</h1>
         <br />
