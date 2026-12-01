@@ -1,45 +1,32 @@
-import {
-  getGameState,
-  setSelectedCardId,
-  getSelectedCardId,
-} from "../engine/game_state.js";
+import { store } from "/scripts/engine/game_store.js";
 import { removePreviousOptionsPrompts } from "../UI/render_hand.js";
 
-export function handleMouseEvent(node, event, state_obj) {
-  if (node.target.dataset.hoverable) {
-    switch (event) {
-      case "mouseover":
-        hoverAnimation(node.target, state_obj);
-        break;
-      case "mouseout":
-        hoverAnimation(node.target, state_obj);
-        break;
-      case "click":
-        onMouseClick(node.target, state_obj);
-        break;
-      default:
-        break;
-    }
+export function handleMouseEvent(eventObject, event) {
+  const node = eventObject.target;
+  if (!node?.dataset?.hoverable) return;
+
+  switch (event) {
+    case "mouseover":
+      hoverAnimation(node, true);
+      break;
+    case "mouseout":
+      hoverAnimation(node, false);
+      break;
+    case "click":
+      onMouseClick(node);
+      break;
+    default:
+      break;
   }
 }
 
-export function toggleMouseEventState(state_obj, event) {
-  const state = getGameState(state_obj);
-  state.event[event] = !state.event[event];
-  return state;
-}
-
-function hoverAnimation(node, state_obj) {
-  // NOTE: este console.log não deve ser deletado enquanto testes ainda forem feitos.
-  // console.log(`Hover on ${node.dataset.owner}'s ${node.dataset.component}: ${state_obj.event.hover}`);
-
-  if (state_obj.event.hover) node.classList.add("onHover");
+function hoverAnimation(node, isHovered) {
+  if (isHovered) node.classList.add("onHover");
   else node.classList.remove("onHover");
 }
 
-// TODO: ao clicar num card, suas informações devem ser enviadas para o estado, para que se saiba qual card atual está
-// selecionado. Na fase de batalha, uma lógica a mais deve ser elaborada.
-function onMouseClick(node, state_obj) {
+// A seleção de alvos deverá considerar regras próprias na fase de batalha.
+function onMouseClick(node) {
   // teste
   document
     .querySelectorAll('[data-hoverable][data-component="card"]')
@@ -54,12 +41,11 @@ function onMouseClick(node, state_obj) {
     node.dataset.state === "in-hand"
   ) {
     node.innerHTML = `Card Id: ${node.dataset.index}`;
-    setSelectedCardId(node.dataset.index);
-    console.log(getSelectedCardId());
+    store.dispatch({ type: "SELECT_CARD", cardId: node.dataset.index });
 
     console.log("-----------------------");
     console.log(`Clicked on card with id of ${node.dataset.index}.`);
-    console.log(`Is selected: ${state_obj.event.click}.`);
+    console.log(`Is selected: ${store.getState().event.click}.`);
     // testes
   }
 

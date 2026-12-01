@@ -48,7 +48,7 @@ const GAME_STATE = {
 
   selection: {
     hoveredCardId: null,
-    selectedPlayerCardId: undefined,
+    selectedPlayerCardId: null,
     selectedEnemyCardId: undefined,
     cardOwner: {
       player: "player-card",
@@ -62,15 +62,6 @@ const GAME_STATE = {
     click: false,
   },
 };
-
-let SELECTED_CARD_ID = null;
-
-export function setSelectedCardId(id) {
-  SELECTED_CARD_ID = id;
-}
-export function getSelectedCardId() {
-  return SELECTED_CARD_ID;
-}
 
 // returna uma cópia profunda de game_state, para que os demais módulos possam manipular o estado sem correr o risco de causar mutações acidentais no estado original, o que pode levar a bugs difíceis de rastrear.:
 export function getGameState(state_obj) {
@@ -96,13 +87,10 @@ export function getGameState(state_obj) {
       grave: [...state.enemy.grave],
       actions: { ...state.enemy.actions },
     },
-    cardOwner: {
-      player: state.selection.player,
-      enemy: state.selection.enemy,
-    },
     selection: {
       ...state.selection,
-      selectableTargets: [],
+      cardOwner: { ...state.selection.cardOwner },
+      selectableTargets: [...state.selection.selectableTargets],
     },
     event: {
       ...state.event,

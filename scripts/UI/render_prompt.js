@@ -1,5 +1,5 @@
 import { removePreviousOptionsPrompts } from "/scripts/UI/render_hand.js"; // NOTA: importação temporária, enquanto removePreviousOptionsPrompts não vem para cá.
-import { getSelectedCardId } from "../engine/game_state.js";
+import { store } from "/scripts/engine/game_store.js";
 import { loadCardService } from "/scripts/services/card_loader.js";
 
 const cardService = await loadCardService(); // carrega o serviço que puxa as informações dos cards.
@@ -13,7 +13,7 @@ export function showPromptOn(renderFunction) {
 export function renderCardDetailsPromptOn(boardDimensions) {
   const promptWidth = boardDimensions.width / 3;
   const promptHeight = boardDimensions.height / 3;
-  const selectedCardId = getSelectedCardId();
+  const selectedCardId = store.getState().selection.selectedPlayerCardId;
   const selectedCardInfo = cardService.getByIndex(selectedCardId);
 
   const customStyle = `

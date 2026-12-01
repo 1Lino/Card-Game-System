@@ -1,0 +1,33 @@
+import { gameReducer } from "/scripts/engine/game_reducer.js";
+import { getGameState } from "/scripts/engine/game_state.js";
+
+let state = getGameState();
+const listeners = new Set();
+
+export const store = Object.freeze({
+  getState() {
+    return getGameState(state);
+  },
+
+  dispatch(action) {
+    if (!action || typeof action.type !== "string") {
+      throw new TypeError("A game action with a string type is required.");
+    }
+
+    const nextState = gameReducer(state, action);
+    if (nextState !== state) {
+      state = nextState;
+      listeners.forEach((listener) => listener(getGameState(state), action));
+    }
+    return getGameState(state);
+  },
+
+  subscribe(listener) {
+    if (typeof listener !== "function") {
+      throw new TypeError("A store listener must be a function.");
+    }
+
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  },
+});

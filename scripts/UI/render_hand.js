@@ -1,4 +1,5 @@
-import { getSelectedCardId } from "/scripts/engine/game_state.js";
+import { store } from "/scripts/engine/game_store.js";
+import { updateFieldUI } from "/scripts/UI/render_field.js";
 import {
   showPromptOn,
   renderCardDetailsPromptOn,
@@ -122,7 +123,8 @@ function renderCardOptionsPromptAt(coordsAndDimensions) {
   const summonBtn = document.createElement("button");
   summonBtn.className = "card-summon-btn";
   summonBtn.innerText = "Summon";
-  summonBtn.onclick = () => useCard(getSelectedCardId());
+  summonBtn.onclick = () =>
+    summonSelectedCard(store.getState().selection.selectedPlayerCardId);
 
   detailPromptBox.appendChild(detailBtn);
   detailPromptBox.appendChild(summonBtn);
@@ -132,9 +134,20 @@ function renderCardOptionsPromptAt(coordsAndDimensions) {
   return detailPromptBox;
 }
 
-async function useCard(cardId) {
-  state = useCard({ ...state }, cardId);
-  await updateFieldUI({ ...state });
+async function summonSelectedCard(cardId) {
+  const currentState = store.getState();
+  const currentPlayer = currentState.turn.player;
+  const nextState = store.dispatch({ type: "SUMMON_CARD", cardId });
+
+  if (
+    nextState[currentPlayer].field.length ===
+    currentState[currentPlayer].field.length
+  ) {
+    return;
+  }
+
+  await updateFieldUI(nextState);
+  store.dispatch({ type: "CLEAR_SELECTED_CARD", cardId });
 }
 
 function getCoordsAndDimensionsFrom(card) {
