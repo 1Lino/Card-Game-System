@@ -1,5 +1,5 @@
 import { store } from "/scripts/engine/game_store.js";
-import { removePreviousOptionsPrompts } from "../UI/render_hand.js";
+import { removePreviousOptionsPrompts } from "../UI/render_prompt.js";
 
 export function handleMouseEvent(eventObject, event) {
   const node = eventObject.target;

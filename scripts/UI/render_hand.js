@@ -1,9 +1,6 @@
 import { store } from "/scripts/engine/game_store.js";
 import { updateFieldUI } from "/scripts/UI/render_field.js";
-import {
-  showPromptOn,
-  renderCardDetailsPromptOn,
-} from "/scripts/UI/render_prompt.js";
+import { renderCardOptionsPromptAt } from "/scripts/UI/render_prompt.js";
 
 // funções relacionadas à interface do jogo, como atualizações de UI, animações, etc., serão definidas aqui. As funções de UI serão chamadas pelas fases do jogo, e a game_engine irá controlar as fases, portanto, indiretamente, as funções de UI também.
 
@@ -96,45 +93,7 @@ function showCardOptionsOn(card, hand) {
   hand.appendChild(renderCardOptionsPromptAt(coordsAndDimensions));
 }
 
-// TODO: os prompts do jogo devem ficar em módulo separado, tipo render_prompt.js, que guarda não somente os prompts de cards, mas todos os demais prompts.
-function renderCardOptionsPromptAt(coordsAndDimensions) {
-  const { x, y, w, h, gap } = coordsAndDimensions;
-  const PROMPT_DRAW_POS = 520;
-  const customStyle = `
-        width: ${w}px;
-        height: ${h / 2}px;
-        left: ${x}px;
-        top: ${y - PROMPT_DRAW_POS - gap}px; 
-        pointer-events: auto;
-    `;
-
-  removePreviousOptionsPrompts();
-
-  const detailPromptBox = document.createElement("div");
-  detailPromptBox.className = "promptBox";
-  detailPromptBox.style = customStyle;
-  detailPromptBox.dataset.component = "promptBox";
-
-  const detailBtn = document.createElement("button");
-  detailBtn.className = "card-detail-btn";
-  detailBtn.innerText = "Description";
-  detailBtn.onclick = () => showPromptOn(renderCardDetailsPromptOn);
-
-  const summonBtn = document.createElement("button");
-  summonBtn.className = "card-summon-btn";
-  summonBtn.innerText = "Summon";
-  summonBtn.onclick = () =>
-    summonSelectedCard(store.getState().selection.selectedPlayerCardId);
-
-  detailPromptBox.appendChild(detailBtn);
-  detailPromptBox.appendChild(summonBtn);
-
-  console.log("prompt rendered upon click!");
-
-  return detailPromptBox;
-}
-
-async function summonSelectedCard(cardId) {
+export async function summonSelectedCard(cardId) {
   const currentState = store.getState();
   const currentPlayer = currentState.turn.player;
   const nextState = store.dispatch({ type: "SUMMON_CARD", cardId });
@@ -159,12 +118,4 @@ function getCoordsAndDimensionsFrom(card) {
   const gap = 20;
 
   return { x, y, w, h, gap };
-}
-
-export function removePreviousOptionsPrompts() {
-  document
-    .querySelectorAll('[data-component="promptBox"]')
-    .forEach((prompt) => {
-      prompt.remove();
-    });
 }
