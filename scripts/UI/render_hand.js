@@ -1,6 +1,9 @@
 import { store } from "/scripts/engine/game_store.js";
 import { updateFieldUI } from "/scripts/UI/render_field.js";
-import { renderCardOptionsPromptAt } from "/scripts/UI/render_prompt.js";
+import {
+  renderCardOptionsPromptAt,
+  removePreviousOptionsPrompts,
+} from "/scripts/UI/render_prompt.js";
 
 // funções relacionadas à interface do jogo, como atualizações de UI, animações, etc., serão definidas aqui. As funções de UI serão chamadas pelas fases do jogo, e a game_engine irá controlar as fases, portanto, indiretamente, as funções de UI também.
 
@@ -107,6 +110,7 @@ export async function summonSelectedCard(cardId) {
 
   await updateFieldUI(nextState);
   store.dispatch({ type: "CLEAR_SELECTED_CARD", cardId });
+  removePreviousOptionsPrompts();
 }
 
 function getCoordsAndDimensionsFrom(card) {

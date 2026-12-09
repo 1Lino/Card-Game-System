@@ -19,7 +19,7 @@ const GAME_STATE = {
 
   // deck guarda somente os ids dos cards, que deverão ser então usados para acessar os dados dos cards via interface.
   player: {
-    life: 100,
+    life: 4000,
     deck: ["1", "2", "3", "4", "5", "6"],
     hand: [],
     field: [],
@@ -33,7 +33,7 @@ const GAME_STATE = {
   },
 
   enemy: {
-    life: 100,
+    life: 4000,
     deck: ["7", "8", "9", "10", "11", "12"],
     hand: [],
     field: [],

@@ -46,7 +46,20 @@ function onMouseClick(node) {
     console.log("-----------------------");
     console.log(`Clicked on card with id of ${node.dataset.index}.`);
     console.log(`Is selected: ${store.getState().event.click}.`);
-    // testes
+  }
+
+  // se tiver no campo:
+  else if (
+    node.dataset.owner === "player" &&
+    node.dataset.component === "card" &&
+    node.dataset.state === "in-field"
+  ) {
+    node.innerHTML = `Card Id: ${node.dataset.index}`;
+    store.dispatch({ type: "SELECT_CARD", cardId: node.dataset.index });
+
+    console.log("-----------------------");
+    console.log(`Clicked on card with id of ${node.dataset.index}.`);
+    console.log(`Is selected: ${store.getState().event.click}.`);
   }
 
   // se o jogador clicar em qualquer coisa que não seja seu ou que não esteja em sua mão, remove os prompts de detalhe de card que
