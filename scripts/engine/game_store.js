@@ -16,8 +16,11 @@ export const store = Object.freeze({
 
     const nextState = gameReducer(state, action);
     if (nextState !== state) {
+      const previousState = state;
       state = nextState;
-      listeners.forEach((listener) => listener(getGameState(state), action));
+      listeners.forEach((listener) =>
+        listener(getGameState(state), action, getGameState(previousState)),
+      );
     }
     return getGameState(state);
   },

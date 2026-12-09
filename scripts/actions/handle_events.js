@@ -1,4 +1,4 @@
-import { store } from "/scripts/engine/game_store.js";
+import { dispatchGameAction, getGameState } from "/scripts/app/game_api.js";
 import { removePreviousOptionsPrompts } from "../UI/render_prompt.js";
 
 export function handleMouseEvent(eventObject, event) {
@@ -41,11 +41,11 @@ function onMouseClick(node) {
     node.dataset.state === "in-hand"
   ) {
     node.innerHTML = `Card Id: ${node.dataset.index}`;
-    store.dispatch({ type: "SELECT_CARD", cardId: node.dataset.index });
+    dispatchGameAction({ type: "SELECT_CARD", cardId: node.dataset.index });
 
     console.log("-----------------------");
     console.log(`Clicked on card with id of ${node.dataset.index}.`);
-    console.log(`Is selected: ${store.getState().event.click}.`);
+    console.log(`Is selected: ${getGameState().event.click}.`);
   }
 
   // se tiver no campo:
@@ -55,11 +55,11 @@ function onMouseClick(node) {
     node.dataset.state === "in-field"
   ) {
     node.innerHTML = `Card Id: ${node.dataset.index}`;
-    store.dispatch({ type: "SELECT_CARD", cardId: node.dataset.index });
+    dispatchGameAction({ type: "SELECT_CARD", cardId: node.dataset.index });
 
     console.log("-----------------------");
     console.log(`Clicked on card with id of ${node.dataset.index}.`);
-    console.log(`Is selected: ${store.getState().event.click}.`);
+    console.log(`Is selected: ${getGameState().event.click}.`);
   }
 
   // se o jogador clicar em qualquer coisa que não seja seu ou que não esteja em sua mão, remove os prompts de detalhe de card que

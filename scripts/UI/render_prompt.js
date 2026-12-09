@@ -1,20 +1,13 @@
-import { summonSelectedCard } from "/scripts/UI/render_hand.js"; // NOTA: importação temporária, enquanto removePreviousOptionsPrompts não vem para cá.
-import { store } from "/scripts/engine/game_store.js";
-import { loadCardService } from "/scripts/services/card_loader.js";
-
-const cardService = await loadCardService(); // carrega o serviço que puxa as informações dos cards.
-
 export function showPromptOn(renderFunction) {
   const board = document.querySelector(".card-board");
   const boardDimensions = board.getBoundingClientRect();
   board.appendChild(renderFunction(boardDimensions)); // onde "renderFunction" é uma função que pode ser renderCardDetailsPrompt ou alguma outra função que renderiza prompts.
 }
 
-export function renderCardDetailsPromptOn(boardDimensions) {
+export function renderCardDetailsPromptOn(boardDimensions, context = {}) {
   const promptWidth = boardDimensions.width / 3;
   const promptHeight = boardDimensions.height / 3;
-  const selectedCardId = store.getState().selection.selectedPlayerCardId;
-  const selectedCardInfo = cardService.getByIndex(selectedCardId);
+  const selectedCardInfo = context.cardService?.getById(context.selectedCardId);
 
   const customStyle = `
         width: ${promptWidth}px;
@@ -32,6 +25,10 @@ export function renderCardDetailsPromptOn(boardDimensions) {
   detailPromptBox.className = "promptBox";
   detailPromptBox.style = customStyle;
   detailPromptBox.dataset.component = "promptBox";
+
+  if (!selectedCardInfo) {
+    return detailPromptBox;
+  }
 
   detailPromptBox.innerHTML = `
         <h1>${selectedCardInfo.nome}</h1>
@@ -56,7 +53,7 @@ export function removePreviousOptionsPrompts() {
     });
 }
 
-export function renderCardOptionsPromptAt(coordsAndDimensions) {
+export function renderCardOptionsPromptAt(coordsAndDimensions, options = {}) {
   const { x, y, w, h, gap } = coordsAndDimensions;
   const PROMPT_DRAW_POS = 520;
   const customStyle = `
@@ -77,13 +74,18 @@ export function renderCardOptionsPromptAt(coordsAndDimensions) {
   const detailBtn = document.createElement("button");
   detailBtn.className = "card-detail-btn";
   detailBtn.innerText = "Description";
-  detailBtn.onclick = () => showPromptOn(renderCardDetailsPromptOn);
+  detailBtn.onclick = () =>
+    showPromptOn((dimensions) =>
+      renderCardDetailsPromptOn(dimensions, {
+        cardService: options.cardService,
+        selectedCardId: options.selectedCardId,
+      }),
+    );
 
   const summonBtn = document.createElement("button");
   summonBtn.className = "card-summon-btn";
   summonBtn.innerText = "Summon";
-  summonBtn.onclick = () =>
-    summonSelectedCard(store.getState().selection.selectedPlayerCardId);
+  summonBtn.onclick = () => options.onSummon?.(options.selectedCardId);
 
   detailPromptBox.appendChild(detailBtn);
   detailPromptBox.appendChild(summonBtn);

@@ -40,7 +40,10 @@ export class CardService {
 
   // Filtros:
   getById(id) {
-    return this.cards.filter((card) => card.id === id);
+    const normalizedId = String(id);
+    return (
+      this.cards.find((card) => String(card.id) === normalizedId) || null
+    );
   }
 
   getByAttribute(attribute) {

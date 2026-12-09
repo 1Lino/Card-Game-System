@@ -1,9 +1,13 @@
-import { store } from "/scripts/engine/game_store.js";
+import { getGameState } from "/scripts/app/game_api.js";
 import { updateFieldUI } from "/scripts/UI/render_field.js";
+import { summonCard, clearSelectedCard } from "/scripts/actions/summon_card.js";
+import { loadCardService } from "/scripts/services/card_loader.js";
 import {
   renderCardOptionsPromptAt,
   removePreviousOptionsPrompts,
 } from "/scripts/UI/render_prompt.js";
+
+const cardService = await loadCardService();
 
 // funções relacionadas à interface do jogo, como atualizações de UI, animações, etc., serão definidas aqui. As funções de UI serão chamadas pelas fases do jogo, e a game_engine irá controlar as fases, portanto, indiretamente, as funções de UI também.
 
@@ -93,13 +97,19 @@ function renderCardsToHand(state_obj) {
 
 function showCardOptionsOn(card, hand) {
   const coordsAndDimensions = getCoordsAndDimensionsFrom(card);
-  hand.appendChild(renderCardOptionsPromptAt(coordsAndDimensions));
+  hand.appendChild(
+    renderCardOptionsPromptAt(coordsAndDimensions, {
+      cardService,
+      selectedCardId: card.dataset.index,
+      onSummon: summonSelectedCard,
+    }),
+  );
 }
 
 export async function summonSelectedCard(cardId) {
-  const currentState = store.getState();
+  const currentState = getGameState();
   const currentPlayer = currentState.turn.player;
-  const nextState = store.dispatch({ type: "SUMMON_CARD", cardId });
+  const nextState = summonCard(cardId);
 
   if (
     nextState[currentPlayer].field.length ===
@@ -109,7 +119,7 @@ export async function summonSelectedCard(cardId) {
   }
 
   await updateFieldUI(nextState);
-  store.dispatch({ type: "CLEAR_SELECTED_CARD", cardId });
+  clearSelectedCard(cardId);
   removePreviousOptionsPrompts();
 }
 
