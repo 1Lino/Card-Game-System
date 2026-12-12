@@ -2,6 +2,7 @@ import { CardService } from "/scripts/services/card_service.js";
 
 let cardServicePromise;
 
+// Carrega o JSON uma única vez e reutiliza a instância resultante para toda a aplicação.
 export function loadCardService() {
   if (!cardServicePromise) {
     cardServicePromise = createCardService().catch((error) => {

@@ -1,5 +1,5 @@
-// o valor de cada "data-" deve ser definido neste objeto, para fins de manutenção.
-// qualquer alteração deve ser feita aqui e não no HTML, para evitar bugs relacionados a erros de digitação ou inconsistências.
+// Design tokens locais do tabuleiro. Componentes e atributos data-* devem usar estes
+// valores para evitar strings duplicadas entre HTML gerado, CSS e handlers JavaScript.
 const TOKEN = {
     dataComponent: {
         hand: 'hand',
@@ -23,7 +23,7 @@ const TOKEN = {
     dataContent: "" // refere-se ao id do conteúdo contido num slot de campo. Por padrão, é uma string vazia.
 };
 
-// Object.freeze é usado para garantir que o objeto TOKEN e suas propriedades não sejam modificados acidentalmente em outras partes do código, o que ajuda a manter a consistência e evitar bugs relacionados a alterações inesperadas. 
+// Object.freeze é usado para garantir que o objeto TOKEN e suas propriedades não sejam modificados acidentalmente em outras partes do código, o que ajuda a manter a consistência e evitar bugs relacionados a alterações inesperadas.
 // vale lembrar que 'const' não garante imutabilidade de objetos, apenas impede a reatribuição da variável.
 Object.freeze(TOKEN);
 Object.freeze(TOKEN.dataComponent);
@@ -39,17 +39,17 @@ export function GameBoard() {
             <div class="enemy-status" data-component="${TOKEN.dataComponent.hpBar}" data-owner="${TOKEN.dataOwner.enemy}">HP: 100 - Enemy</div>
         </div>
 
-        <div class="card-board"> 
+        <div class="card-board">
 
             <div class="flat-perspective hand1" data-component="${TOKEN.dataComponent.hand}" data-owner="${TOKEN.dataOwner.player}">
-                
+
             </div>
 
             <div class="flat-perspective hand2" data-component="${TOKEN.dataComponent.hand}" data-owner="${TOKEN.dataOwner.enemy}">
-        
+
             </div>
 
-            <div class="third-perspective"> 
+            <div class="third-perspective">
 
                 <div class="board-in-perspective">
                     <div class="grid status1" data-component="${TOKEN.dataComponent.status}" data-owner="${TOKEN.dataOwner.player}"></div>
@@ -109,6 +109,6 @@ export function GameBoard() {
                 </div>
             </div>
         </div>
-    </div> 
+    </div>
     `;
 }

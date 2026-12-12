@@ -9,9 +9,8 @@ import {
 
 const cardService = await loadCardService();
 
-// funções relacionadas à interface do jogo, como atualizações de UI, animações, etc., serão definidas aqui. As funções de UI serão chamadas pelas fases do jogo, e a game_engine irá controlar as fases, portanto, indiretamente, as funções de UI também.
-
-// já que essa função é assíncrona, ela aguarda pelo retorno de uma promise, que é resolvida quando a animação de puxar o card termina. Assim, a UI só é atualizada quando a animação termina, e não antes, o que evita bugs visuais.
+// Atualiza a mão em duas etapas: executa a animação do deck e só depois cria os cards no DOM.
+// Isso mantém a leitura visual sincronizada com o estado de mão já atualizado pelo store.
 export async function updateHandUI(state_obj) {
   await drawAnimation(state_obj);
   renderCardsToHand(state_obj);

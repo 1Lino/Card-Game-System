@@ -2,6 +2,8 @@ import { drawCard } from "/scripts/actions/draw_card.js";
 import { useCard } from "/scripts/actions/use_card.js";
 import { getGameState } from "/scripts/engine/game_state.js";
 
+// Único ponto que decide como uma action transforma o estado da partida.
+// Actions desconhecidas ou com dados inválidos falham explicitamente em vez de serem ignoradas.
 export function gameReducer(state, action) {
   switch (action.type) {
     case "DRAW_CARDS":

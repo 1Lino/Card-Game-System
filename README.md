@@ -38,12 +38,37 @@ A web-based card game system built with HTML, CSS, and JavaScript. This project 
 
 No additional dependencies or build steps required.
 
-Game state is managed by the singleton store in `scripts/engine/game_store.js`.
-Modules can read it with `store.getState()`, change it through
-`store.dispatch({ type: "ACTION_NAME", ... })`, and listen for changes with
-`store.subscribe(listener)`. Reducer actions are defined in
-`scripts/engine/game_reducer.js`; game rules should update state through this
-store rather than mutating state objects directly.
+## Arquitetura e fluxo de dados
+
+O projeto separa estado, regras, ações e interface:
+
+- `scripts/engine/game_state.js`: define o estado inicial e fornece cópias isoladas do estado.
+- `scripts/engine/game_store.js`: implementa o singleton do jogo, notifica listeners e expõe `getState()`/`dispatch()`.
+- `scripts/engine/game_reducer.js`: interpreta actions e decide quais regras são aplicadas.
+- `scripts/actions/`: executa operações específicas, como comprar e invocar cards.
+- `scripts/engine/game_phases.js`: controla a sequência das fases da partida.
+- `scripts/app/game_api.js`: é a fachada recomendada para ler, alterar e observar o store.
+- `scripts/UI/`: cria o tabuleiro e mantém mão, campo e prompts sincronizados com o estado.
+- `scripts/services/`: carrega e consulta os dados dos cards sem acoplar o JSON à interface.
+- `Data/cards.json`: base de dados simples dos cards; o estado guarda apenas seus IDs.
+
+Fluxo principal:
+
+```text
+Evento da UI
+  -> handle_events.js
+  -> dispatchGameAction(...)
+  -> game_store.js
+  -> game_reducer.js
+  -> action específica
+  -> novo estado
+  -> listeners da UI
+```
+
+Módulos podem ler o estado com `getGameState()`, enviando mudanças por
+`dispatchGameAction({ type: "ACTION_NAME", ... })` e reagindo com
+`subscribeToGame(listener)`. As regras devem atualizar o estado por meio de uma
+action do reducer, em vez de mutar objetos recebidos diretamente.
 
 ## Contributing
 

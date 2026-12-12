@@ -1,6 +1,8 @@
 import { dispatchGameAction, getGameState } from "/scripts/app/game_api.js";
 import { removePreviousOptionsPrompts } from "../UI/render_prompt.js";
 
+// Traduz eventos reais do DOM em seleções e flags do estado do jogo.
+// Os data-* dos elementos definem o proprietário, componente e situação do card.
 export function handleMouseEvent(eventObject, event) {
   const node = eventObject.target;
   if (!node?.dataset?.hoverable) return;

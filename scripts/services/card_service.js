@@ -1,4 +1,5 @@
-// Essa interface será responsável por oferecer a estrutura do que será buscado dos cards na base de dados, de modo que a UI não precise ter acesso direto a estes dados:
+// Interface de consulta dos dados dos cards. Componentes de UI não devem ler diretamente
+// o JSON: esta camada permite trocar a fonte de dados sem alterar os consumidores.
 export class CardService {
   constructor(cards) {
     this.cards = cards;

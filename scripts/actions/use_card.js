@@ -1,21 +1,22 @@
-// Aqui ficarão as funções relacionadas ao uso de cards. Nada complexo: basicamente verificar estado, verificar condições de uso de card, e quantos cards se pode usar nesta fase, etc. Então atualizar o estado e então a UI.
+// Implementa as regras de uso de um card. Esta camada altera apenas o estado:
+// animação e troca de elementos visuais são responsabilidade dos renderizadores de UI.
 import { getGameState } from "/scripts/engine/game_state.js";
 
 export function useCard(state_obj, card_id){
     const state = getGameState(state_obj);
-    
+
     if (
-        state.turn.phase !== 'main' 
+        state.turn.phase !== 'main'
         || state[state.turn.player].actions.normalSummonsRemaining === 0
         || !state[state.turn.player].hand.includes(card_id)
-    ) return state; 
+    ) return state;
 
     const index = state[state.turn.player].hand.indexOf(card_id);
     state[state.turn.player].field.push(card_id);
     state[state.turn.player].hand.splice(index, 1);
     state[state.turn.player].actions.normalSummonsRemaining -= 1;
     state[state.turn.player].summonedCardId = card_id;
-  
+
     return {...state};
 }
 
@@ -31,7 +32,7 @@ export function useCard(state_obj, card_id){
 // -se o summon for confirmado, este card deve ser removido da array de hand e adicionado à array de field do jogador.
 // -quando normalSummonsRemaining chegar a zero, o jogador não poderá mais fazer esse processo. Ou seja, aquele prompt só
 //  aparece se a condição acima for cumprida, e, ao clicar nele, o summon só ocorre se a condição permitir.
-// -Tanto o aparecimento do prompt como a animação de summon são coisas relacionadas à UI, e deverão ser trabalhadas 
+// -Tanto o aparecimento do prompt como a animação de summon são coisas relacionadas à UI, e deverão ser trabalhadas
 //  no  render_field. O que se refere à manipulação das arrays e do estado, isto será feito aqui neste arquivo. Seguindo
 //  o exemplo de draw_card.
 // Em jogos mais complexos, é possível usar cards fora da main phase por causa de efeitos ou modificadores.

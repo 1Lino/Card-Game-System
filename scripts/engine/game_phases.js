@@ -1,4 +1,5 @@
-// todas as funções relacionadas às fases do jogo, como início de turno, fase principal, fase de ataque, fim de turno, etc., serão definidas aqui. A game_engine que irá usá-las, no entanto.
+// Fases da partida. A engine usa estas funções; elas alteram o estado por meio de actions
+// para que o reducer continue sendo responsável pelas regras.
 import { dispatchGameAction, getGameState } from "/scripts/app/game_api.js";
 
 export async function drawPhase() {

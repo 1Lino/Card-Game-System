@@ -3,6 +3,8 @@ import { dispatchGameAction, getGameState } from "/scripts/app/game_api.js";
 import { loadCardService } from "/scripts/services/card_loader.js";
 import { handleMouseEvent } from "/scripts/actions/handle_events.js";
 
+// Centraliza os eventos de ponteiro da página. O handler específico decide quais
+// elementos possuem hover, seleção ou clique válido a partir dos seus data-*.
 export function attachGameEvents() {
   document.body.addEventListener("mouseover", (event) => {
     dispatchGameAction({ type: "SET_EVENT", event: "hover", value: true });
@@ -21,6 +23,8 @@ export function attachGameEvents() {
   });
 }
 
+// Inicializa os serviços e executa as fases iniciais da partida.
+// Esta função aguarda o carregamento dos dados antes de permitir a primeira interação.
 export async function startGame() {
   const cardService = await loadCardService();
   const card = cardService.getByName("Dragão de Fogo");

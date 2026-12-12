@@ -1,5 +1,10 @@
-// Os decks, neste estado, devem conter apenas os ids dos cards, para puxar as informações dos cards diretamente
-// de um json ou outra base de dados qualquer.
+/**
+ * Estado inicial da partida.
+ *
+ * decks, hands e fields armazenam IDs. Os dados completos dos cards são obtidos no
+ * CardService, mantendo o estado do jogo independente do conteúdo apresentado pela UI.
+ * `turn.player` identifica quem está ativo e `turn.phase` identifica a fase atual.
+ */
 const GAME_STATE = {
   gameStatus: {
     winner: null, // 'player' | 'enemy'
@@ -125,7 +130,7 @@ Para garantir imutabilidade real, é necessário:
 - Criar novos arrays/objetos internos manualmente (deep copy):
 
 {
-...state, 
+...state,
 deck: [...state.deck],
 hand: [...state.hand]
 }

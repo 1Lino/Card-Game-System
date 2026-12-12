@@ -4,6 +4,8 @@ import { getGameState } from "/scripts/engine/game_state.js";
 let state = getGameState();
 const listeners = new Set();
 
+// Store central da partida. A referência de estado só é substituída pelo reducer;
+// a UI recebe cópias para leitura e os módulos alteram o jogo através de dispatch.
 export const store = Object.freeze({
   getState() {
     return getGameState(state);

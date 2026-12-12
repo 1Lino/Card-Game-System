@@ -1,6 +1,6 @@
-// mesma lógica de drawAnimation, só que deverá levar em consideração a ocupação dos slots de campo.
-// talvez seja interessante adicionar aos slots de campo um data-occupied, pra poder mapear os espaços ocupados,
-// de modo que a animação para ocorra para um espaço desocupado (ou seja, a carta sairá da mão para um slot de campo desocupado). data-occupied será true toda vez que um card entrar naquele container, e false toda vez que sair.
+// Executa o summon em duas etapas:
+// 1. anima uma cópia do card da mão até o primeiro slot vazio;
+// 2. move o card real para o slot e marca-o como ocupado.
 export async function updateFieldUI(state_obj) {
   await summonAnimation(state_obj);
   renderCardsToField(state_obj);

@@ -13,7 +13,7 @@ export function renderCardDetailsPromptOn(boardDimensions, context = {}) {
         width: ${promptWidth}px;
         height: ${promptHeight}px;
         left: ${(boardDimensions.width - promptWidth) / 2}px;
-        top: ${boardDimensions.height / 4}px; 
+        top: ${boardDimensions.height / 4}px;
         pointer-events: auto;
         background-color: gray;
     `;
@@ -60,7 +60,7 @@ export function renderCardOptionsPromptAt(coordsAndDimensions, options = {}) {
         width: ${w}px;
         height: ${h / 2}px;
         left: ${x}px;
-        top: ${y - PROMPT_DRAW_POS - gap}px; 
+        top: ${y - PROMPT_DRAW_POS - gap}px;
         pointer-events: auto;
     `;
 
